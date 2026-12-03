@@ -3,176 +3,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign in</title>
+<title>Outlook - Sign in</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Segoe UI",sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    background:#f2f2f2;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-    padding:20px;
+html, body {
+    min-height: 100%;
+    margin: 0;
 }
 
-.container{
-    background:#fff;
-    width:100%;
-    max-width:440px;
-    padding:44px;
-    box-shadow:0 2px 10px rgba(0,0,0,.15);
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 20.3% 1fr;
+    background: #f7f7f7;
+    color: #242424;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.logo-wrapper{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:30px;
+.brand-panel {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: #0078c9;
 }
 
-.ms-logo{
-    width:24px;
-    height:24px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:2px;
+.outlook-mark {
+    width: 116px;
+    height: 104px;
+    position: relative;
+    color: #0078c9;
 }
 
-.red{background:#f25022;}
-.green{background:#7fba00;}
-.blue{background:#00a4ef;}
-.yellow{background:#ffb900;}
-
-.logo-text{
-    font-size:22px;
-    color:#666;
+.outlook-mark .envelope {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    width: 62px;
+    height: 61px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #fff;
 }
 
-h1{
-    font-size:24px;
-    margin-bottom:25px;
+.outlook-mark .envelope::before,
+.outlook-mark .envelope::after {
+    position: absolute;
+    top: 8px;
+    width: 44px;
+    height: 3px;
+    content: "";
+    background: #0078c9;
 }
 
-input{
-    width:100%;
-    border:none;
-    border-bottom:1px solid #777;
-    padding:10px 0;
-    outline:none;
-    font-size:15px;
+.outlook-mark .envelope::before {
+    left: -3px;
+    transform: rotate(38deg);
+    transform-origin: left center;
 }
 
-.links{
-    margin-top:16px;
-    font-size:14px;
+.outlook-mark .envelope::after {
+    right: -3px;
+    transform: rotate(-38deg);
+    transform-origin: right center;
 }
 
-.links a{
-    text-decoration:none;
-    color:#0067b8;
+.outlook-mark .tile {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 66px;
+    height: 96px;
+    place-items: center;
+    clip-path: polygon(0 11%, 100% 0, 100% 100%, 0 89%);
+    background: #fff;
+    font-size: 51px;
+    font-weight: 600;
+    line-height: 1;
 }
 
-.actions{
-    margin-top:30px;
-    display:flex;
-    justify-content:flex-end;
+.main-panel {
+    min-width: 0;
+    padding: 21.3vh 8vw 48px 33%;
 }
 
-button{
-    background:#0067b8;
-    color:white;
-    border:none;
-    padding:10px 35px;
-    cursor:pointer;
+.container {
+    width: min(100%, 430px);
 }
 
-button:hover{
-    background:#005a9e;
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 27px;
+    color: #0078c9;
 }
 
-.back{
-    color:#0067b8;
-    cursor:pointer;
-    margin-bottom:15px;
-    display:inline-block;
+.outlook-mark-small {
+    width: 78px;
+    height: 67px;
+    flex: 0 0 78px;
+    transform: scale(.67);
+    transform-origin: left center;
+    margin-right: -25px;
 }
 
-.hidden{
-    display:none;
+.logo-text {
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 300;
+    letter-spacing: -2px;
+    line-height: 1;
 }
 
-.email-display{
-    color:#666;
-    margin-bottom:20px;
-    font-size:14px;
+.field {
+    display: block;
+    width: min(100%, 262px);
+    margin-bottom: 19px;
+    color: #34516a;
+    font-size: 12px;
 }
 
-@media(max-width:600px){
-    body{
-        background:white;
-        padding:0;
+.field span {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    height: 31px;
+    padding: 4px 7px;
+    border: 1px solid #9aabb4;
+    border-radius: 0;
+    outline: none;
+    background: #fff;
+    color: #242424;
+    font: 15px "Segoe UI", Arial, sans-serif;
+}
+
+.field input:focus {
+    border-color: #0078c9;
+    box-shadow: 0 0 0 1px #0078c9;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 40px;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #0078d4;
+    font: 22px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+}
+
+button:hover {
+    color: #005a9e;
+}
+
+button:focus-visible {
+    outline: 2px solid #0078c9;
+    outline-offset: 4px;
+}
+
+.sign-in-arrow {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 17px;
+    line-height: 1;
+}
+
+#form-message {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+#form-message.error {
+    color: #a4262c;
+}
+
+#form-message.success {
+    color: #107c10;
+}
+
+#signed-in {
+    color: #34516a;
+}
+
+#signed-in h1 {
+    margin: 0 0 12px;
+    color: #242424;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+#signed-in .actions {
+    margin-top: 28px;
+}
+
+#signed-in button {
+    font-size: 17px;
+}
+
+@media (max-width: 700px) {
+    body {
+        display: block;
+        background: #f7f7f7;
     }
 
-    .container{
-        min-height:100vh;
-        max-width:100%;
-        box-shadow:none;
-        padding:30px 24px;
+    .brand-panel {
+        min-height: 0;
+        height: 120px;
+    }
+
+    .outlook-mark {
+        transform: scale(.65);
+    }
+
+    .main-panel {
+        padding: 48px 28px;
+    }
+
+    .container {
+        margin: 0 auto;
+    }
+
+    .logo-wrapper {
+        margin-bottom: 34px;
     }
 }
 </style>
 </head>
 <body>
 
+<aside class="brand-panel" aria-label="Outlook">
+    <div class="outlook-mark" aria-hidden="true">
+        <span class="envelope"></span>
+        <span class="tile">O</span>
+    </div>
+</aside>
+
+<main class="main-panel">
 <div class="container">
 
-    <div class="logo-wrapper">
-        <div class="ms-logo">
-            <div class="red"></div>
-            <div class="green"></div>
-            <div class="blue"></div>
-            <div class="yellow"></div>
+    <div class="logo-wrapper" aria-label="Outlook">
+        <div class="outlook-mark outlook-mark-small" aria-hidden="true">
+            <span class="envelope"></span>
+            <span class="tile">O</span>
         </div>
-        <div class="logo-text">Microsoft</div>
+        <div class="logo-text">Outlook</div>
     </div>
 
     <form id="login-form">
 
-        <h1>Sign in</h1>
+        <label class="field" for="email">
+            <span>Domain\user name:</span>
+            <input
+                type="email"
+                id="email"
+                name="username"
+                autocomplete="username"
+                required>
+        </label>
 
-        <input
-            type="email"
-            id="email"
-            name="username"
-            placeholder="Email, phone, or Skype"
-            required>
-
-        <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Password"
-            required
-            style="margin-top:20px;">
-
-        <div class="links">
-            No account? <a href="#">Create one!</a>
-        </div>
-
-        <div class="links">
-            <a href="#">Can't access your account?</a>
-        </div>
+        <label class="field" for="password">
+            <span>Password:</span>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required>
+        </label>
 
         <div class="actions">
             <button type="submit" class="submit-button">
-                Sign in
+                <span class="sign-in-arrow" aria-hidden="true">→</span>
+                <span>sign in</span>
             </button>
         </div>
 
@@ -198,8 +321,9 @@ button:hover{
     </div>
 
 </div>
+</main>
 
-<<script src="config.js"></script>
+<script src="config.js"></script>
 <script type="module" src="auth.js"></script>
 
 </body>
